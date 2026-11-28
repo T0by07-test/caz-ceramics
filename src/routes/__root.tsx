@@ -90,9 +90,13 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function useStaleChunkRecovery() {
   useEffect(() => {
     const KEY = "cazu:chunk-reload";
+    // Reload at most once per minute: if the chunk is still missing right
+    // after reloading (offline, CDN error) the error screen shows instead of
+    // an endless refresh loop.
     const recover = () => {
-      if (sessionStorage.getItem(KEY)) return;
-      sessionStorage.setItem(KEY, "1");
+      const last = Number(sessionStorage.getItem(KEY) ?? 0);
+      if (Number.isFinite(last) && Date.now() - last < 60_000) return;
+      sessionStorage.setItem(KEY, String(Date.now()));
       window.location.reload();
     };
     const onPreloadError = (e: Event) => {
@@ -111,8 +115,6 @@ function useStaleChunkRecovery() {
     };
     window.addEventListener("vite:preloadError", onPreloadError);
     window.addEventListener("unhandledrejection", onRejection);
-    // A successful load means the app is on a fresh build again.
-    sessionStorage.removeItem(KEY);
     return () => {
       window.removeEventListener("vite:preloadError", onPreloadError);
       window.removeEventListener("unhandledrejection", onRejection);

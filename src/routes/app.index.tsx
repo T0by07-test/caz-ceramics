@@ -480,7 +480,9 @@ function DropInPaymentFlow({
   const totalLabel = formatEuros(priceRows.reduce((sum, row) => sum + row.cents, 0));
 
   const { count: makeupCount, refresh: refreshMakeups } = useMyMakeups();
-  const usableMakeups = Math.min(makeupCount, count);
+  // A make-up or plan seat covers only the student herself; with companions
+  // those options are hidden so the companions are never silently dropped.
+  const usableMakeups = guests > 0 ? 0 : Math.min(makeupCount, count);
 
   // Plan credits only make sense when every selected class falls in the same
   // month (a plan is scoped to one month); mixed-month selections just fall
@@ -495,7 +497,7 @@ function DropInPaymentFlow({
     [singleMonth],
   );
   const { hasPlan, remaining, planName } = useMyPlan(monthDate);
-  const canUsePlan = Boolean(singleMonth) && hasPlan && count > 0 && remaining >= count;
+  const canUsePlan = Boolean(singleMonth) && hasPlan && guests === 0 && count > 0 && remaining >= count;
 
   useEffect(() => {
     if (count > 0) setMethodOpen(true);
@@ -714,6 +716,12 @@ function DropInPaymentFlow({
           </DialogHeader>
           <div className="grid gap-3">
             <MonthlyPriceBreakdown rows={priceRows} classes={paidClasses} />
+            {guests > 0 && makeupCount > 0 ? (
+              <p className="text-sm text-muted-foreground">
+                Tienes {makeupCount} clase{makeupCount === 1 ? "" : "s"} por recuperar, pero la
+                recuperación es solo para tu plaza. Para usarla, reserva sin acompañantes.
+              </p>
+            ) : null}
             {usableMakeups > 0 ? (
               <Button
                 variant="outline"

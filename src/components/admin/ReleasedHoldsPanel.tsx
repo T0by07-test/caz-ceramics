@@ -34,6 +34,26 @@ export function ReleasedHoldsPanel() {
 
   const load = useCallback(async () => {
     setLoading(true);
+    // "cancelled_lost" also covers late cancellations by the student and
+    // removals by the admin. Only bookings the system released for non-payment
+    // get a "booking_released_unpaid" notice, written in the same instant.
+    const { data: notices } = await supabase
+      .from("notifications")
+      .select("dedup_key, created_at")
+      .eq("type", "booking_released_unpaid")
+      .order("created_at", { ascending: false })
+      .limit(200);
+    const releasedAt = new Map<string, number[]>();
+    for (const n of notices ?? []) {
+      const bookingId = n.dedup_key?.split("|").pop();
+      if (!bookingId) continue;
+      releasedAt.set(bookingId, [...(releasedAt.get(bookingId) ?? []), Date.parse(n.created_at)]);
+    }
+    if (releasedAt.size === 0) {
+      setRows([]);
+      setLoading(false);
+      return;
+    }
     const { data } = await supabase
       .from("bookings")
       .select(
@@ -41,10 +61,16 @@ export function ReleasedHoldsPanel() {
       )
       .eq("source", "drop_in")
       .eq("status", "cancelled_lost")
+      .in("id", [...releasedAt.keys()])
       .gte("classes.date", toIsoDate(new Date()))
       .order("cancelled_at", { ascending: false })
       .limit(50);
-    setRows((data ?? []) as unknown as ReleasedRow[]);
+    const released = ((data ?? []) as unknown as ReleasedRow[]).filter((r) => {
+      if (!r.cancelled_at) return false;
+      const cancelled = Date.parse(r.cancelled_at);
+      return (releasedAt.get(r.id) ?? []).some((t) => Math.abs(t - cancelled) < 60_000);
+    });
+    setRows(released);
     setLoading(false);
   }, []);
 

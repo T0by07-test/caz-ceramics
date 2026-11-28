@@ -102,7 +102,11 @@ function AdminClassesPage() {
   const [editing, setEditing] = useState<ClassWithCount | null>(null);
   const { classes, loading, refresh } = useClassesInRange(range, "admin");
   const isAdmin = role === "admin";
-  const { workshops, refresh: refreshWorkshops } = useWorkshops({ endIso: ADMIN_WORKSHOP_LIST_END_ISO }, isAdmin);
+  // Fetch through the later of the list cut-off and the visible month, so
+  // workshops after the cut-off still show in their calendar month.
+  const workshopsEndIso =
+    range.endIso > ADMIN_WORKSHOP_LIST_END_ISO ? range.endIso : ADMIN_WORKSHOP_LIST_END_ISO;
+  const { workshops, refresh: refreshWorkshops } = useWorkshops({ endIso: workshopsEndIso }, isAdmin);
   const calendarWorkshops = useMemo(
     () => workshops.filter((workshop) => workshop.date >= range.startIso && workshop.date <= range.endIso),
     [workshops, range],
