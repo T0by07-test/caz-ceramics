@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Abrir el calendario desde el lunes 11 de enero de 2027 con el nuevo horario (lun 18:30, mar 18:30, mié 10:30 y 18:30, jue 16:00 y 18:30, vie 10:30), todas con Profe Cande: 21 clases creadas del 11 al 29 de enero y verificadas en la base de datos; febrero en adelante pendiente de que Cande indique hasta cuándo.
 - [x] Registrar 85 € abonados en diciembre por Agustina Calandrelli por transferencia y Camila Petrone en efectivo: cinco pagos existentes confirmados, Ingresos sincronizado y comprobado por nombre en vista administradora (85 € cada una, cero pendiente de diciembre); reservas, intentos fallidos y noviembre intactos. Fecha de registro 1/12/2026; sin cobrar ni publicar.
 - [x] Lunes 30 de noviembre, 18:30 con Sofi: Nuria Marco retirada mediante admin_remove_booking; Sara Martínez Delgado añadida como reserva normal confirmada, sin crear cobros ni usar su recuperación de diciembre.
 - [x] Retirar solo a Lucía Selma Alacreu de la clase de Sofi del 30 de noviembre, 18:30, según confirmación de Cande: admin_remove_booking ejecutado; reserva retirada y clase programada con seis reservas activas verificadas.
