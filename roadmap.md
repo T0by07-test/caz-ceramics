@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Registrar 85 € abonados en diciembre por Agustina Calandrelli y Camila Petrone, sin duplicar pagos ni modificar noviembre (falta confirmar forma de pago; pendientes almacenados de diciembre: 55 € y 70 €, respectivamente).
+- [x] Registrar 85 € abonados en diciembre por Agustina Calandrelli por transferencia y Camila Petrone en efectivo: cinco pagos existentes confirmados, Ingresos sincronizado y comprobado por nombre en vista administradora (85 € cada una, cero pendiente de diciembre); reservas, intentos fallidos y noviembre intactos. Fecha de registro 1/12/2026; sin cobrar ni publicar.
 - [x] Lunes 30 de noviembre, 18:30 con Sofi: Nuria Marco retirada mediante admin_remove_booking; Sara Martínez Delgado añadida como reserva normal confirmada, sin crear cobros ni usar su recuperación de diciembre.
 - [x] Retirar solo a Lucía Selma Alacreu de la clase de Sofi del 30 de noviembre, 18:30, según confirmación de Cande: admin_remove_booking ejecutado; reserva retirada y clase programada con seis reservas activas verificadas.
 - [x] Cancelar realmente la clase de Sofi del viernes 27 de noviembre de 2026, 17:30: RPC autorizado afectó tres reservas (Clara, María y Mora); clase cancelada y recuperaciones de noviembre libres verificadas, sin pagos pendientes asociados.

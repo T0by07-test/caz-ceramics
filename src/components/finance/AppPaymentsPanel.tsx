@@ -67,6 +67,7 @@ function methodLabel(method: string | null) {
   if (method === "cash") return "Efectivo";
   if (method === "bizum") return "Bizum";
   if (method === "card") return "Tarjeta";
+  if (method === "transfer") return "Transferencia";
   return "Sin método";
 }
 
